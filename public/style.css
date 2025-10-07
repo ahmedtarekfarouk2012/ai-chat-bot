@@ -1,0 +1,115 @@
+/* Global */
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#121212;
+  color:#fff;
+  display:flex;
+  height:100vh;
+}
+body.light {
+  background:#f5f5f5;
+  color:#000;
+}
+.hidden { display:none; }
+
+/* Auth */
+.auth-container {
+  margin:auto;
+  text-align:center;
+}
+.auth-container input, .auth-container button {
+  display:block;
+  margin:10px auto;
+  padding:10px;
+}
+
+/* App Layout */
+.app {
+  display:flex;
+  width:100%;
+}
+
+/* Sidebar */
+.sidebar {
+  width:250px;
+  background:#1f1f1f;
+  transition:transform 0.3s;
+  overflow-y:auto;
+}
+.sidebar.closed { transform:translateX(-100%); }
+.sidebar-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px;
+}
+.sidebar ul { list-style:none; padding:0; margin:0; }
+.sidebar li {
+  padding:10px;
+  cursor:pointer;
+}
+.sidebar li.active { background:#333; }
+
+/* Chat container */
+.chat-container {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.chat-container header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#222;
+  padding:10px;
+}
+.messages {
+  flex:1;
+  padding:10px;
+  overflow-y:auto;
+}
+.message { margin:5px 0; padding:10px; border-radius:5px; }
+.message.user { background:#007bff; color:#fff; align-self:flex-end; }
+.message.ai { background:#444; }
+
+/* Chat input */
+.chat-form {
+  display:flex;
+  padding:10px;
+  background:#222;
+}
+.chat-form input {
+  flex:1;
+  padding:10px;
+}
+.chat-form button {
+  padding:10px;
+}
+
+/* Settings panel */
+.settings {
+  position:fixed;
+  right:0;
+  top:0;
+  bottom:0;
+  width:300px;
+  background:#1f1f1f;
+  transform:translateX(100%);
+  transition:transform 0.3s;
+  color:#fff;
+}
+.settings.open { transform:translateX(0); }
+.settings-header {
+  display:flex;
+  justify-content:space-between;
+  padding:10px;
+}
+.settings-body {
+  padding:10px;
+}
+.settings label {
+  display:block;
+  margin:10px 0;
+}
+body.light .settings { background:#fff; color:#000; }

@@ -1,0 +1,12 @@
+# Node modules
+node_modules/
+npm-debug.log
+
+# Environment variables
+.env
+
+# SQLite database file (optional if you want to exclude DB)
+database.sqlite
+
+# System files
+.DS_Store

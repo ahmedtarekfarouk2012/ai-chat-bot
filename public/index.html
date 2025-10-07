@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Auth -->
+  <div id="auth-container" class="auth-container">
+    <h1>Welcome</h1>
+    <form id="register-form">
+      <input type="email" id="reg-email" placeholder="Email" required />
+      <input type="password" id="reg-password" placeholder="Password" required />
+      <button type="submit">Register</button>
+    </form>
+    <form id="login-form">
+      <input type="email" id="login-email" placeholder="Email" required />
+      <input type="password" id="login-password" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+    <button id="theme-toggle">🌙</button>
+  </div>
+
+  <!-- App -->
+  <div id="app" class="app hidden">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar closed">
+      <div class="sidebar-header">
+        <h2>Chats</h2>
+        <button id="close-sidebar">×</button>
+      </div>
+      <ul id="sessions-list"></ul>
+      <button id="new-chat">➕ New Chat</button>
+    </aside>
+
+    <!-- Main Chat -->
+    <div class="chat-container">
+      <header>
+        <button id="open-sidebar">☰</button>
+        <h1>AI Chat</h1>
+        <div class="header-actions">
+          <button id="settings-btn">⚙️</button>
+          <button id="logout-btn">🚪 Logout</button>
+        </div>
+      </header>
+      <div id="messages" class="messages"></div>
+      <form id="chat-form" class="chat-form">
+        <input id="user-input" type="text" placeholder="Type your message..." />
+        <button id="send-btn" type="submit">Send</button>
+      </form>
+    </div>
+
+    <!-- Settings -->
+    <aside id="settings-panel" class="settings closed">
+      <div class="settings-header">
+        <h2>Settings</h2>
+        <button id="close-settings">×</button>
+      </div>
+      <div class="settings-body">
+        <label for="theme-select">Theme:
+          <select id="theme-select">
+            <option value="dark">🌙 Dark</option>
+            <option value="light">☀️ Light</option>
+          </select>
+        </label>
+
+        <label for="lang-select">Language:
+          <select id="lang-select">
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+          </select>
+        </label>
+
+        <label for="voice-select">Voice:
+          <select id="voice-select"></select>
+        </label>
+
+        <label for="volume-slider">Volume:
+          <input type="range" id="volume-slider" min="0" max="1" step="0.1" />
+        </label>
+      </div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
